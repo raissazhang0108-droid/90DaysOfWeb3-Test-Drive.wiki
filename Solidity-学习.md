@@ -1,6 +1,6 @@
 # 1. 数据类型
 
-<html><head></head><body>
+
 类型 | 描述 | 示例
 -- | -- | --
 布尔型 (Booleans) | 只有两个值：true 或 false。 | bool isOwner = true;
@@ -13,5 +13,5 @@
 定长字节数组 (bytesN) | 存储固定长度的字节序列，从 bytes1 到 bytes32。 | bytes4 signature = 0xabcd1234;
 枚举类型 (enum) | 用户自定义的类型，用于创建一组固定的命名常量。 | enum Status { Pending, Approved, Rejected };
 
-</body></html>
+
 
