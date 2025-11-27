@@ -1,4 +1,8 @@
-# 1. 数据类型
+# 1.Header
+pragma solidity ^0.8.19;
+
+
+# 2.数据类型
 
 类型 | 描述 | 示例
 -- | -- | --
@@ -12,5 +16,6 @@ address payable | 除了普通地址的功能，还具有 transfer 和 send 方�
 定长字节数组 (bytesN) | 存储固定长度的字节序列，从 bytes1 到 bytes32。 | bytes4 signature = 0xabcd1234;
 枚举类型 (enum) | 用户自定义的类型，用于创建一组固定的命名常量。 | enum Status { Pending, Approved, Rejected };
 
+例如：
 
 
