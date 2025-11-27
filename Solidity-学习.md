@@ -18,10 +18,23 @@ address payable | 除了普通地址的功能，还具有 transfer 和 send 方�
 
 例如：
 
-enum Status {
-    Pending,   // 索引 0
-    Active,    // 索引 1
-    Closed     // 索引 2
+### 2. 枚举体 (Enum) 正确用法示例
+
+```solidity
+contract StateMachine {
+    // 1. 定义枚举体
+    enum State {
+        Idle,
+        Working,
+        Finished
+    }
+
+    // 2. 声明一个公共状态变量
+    State public currentState = State.Idle; 
+
+    function startWorking() public {
+        currentState = State.Working;
+    }
 }
 
 
