@@ -18,4 +18,10 @@ address payable | 除了普通地址的功能，还具有 transfer 和 send 方�
 
 例如：
 
+enum Status {
+    Pending,   // 索引 0
+    Active,    // 索引 1
+    Closed     // 索引 2
+}
+
 
