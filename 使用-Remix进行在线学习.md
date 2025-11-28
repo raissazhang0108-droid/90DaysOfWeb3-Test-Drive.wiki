@@ -25,5 +25,10 @@ raw logs | []
 value | 10000000000000000000 wei
 
 
+## 连接Metamsk sophie testing 
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/2499e7d8-cff3-4164-b6e7-97ffa3946794" />
+
+
+
 
 
