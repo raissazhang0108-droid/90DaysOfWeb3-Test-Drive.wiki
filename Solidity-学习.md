@@ -164,7 +164,11 @@ investmentAmount: 1000
 isWhitelisted: true
 
 
-截图：
+结果运行如下：
+<img width="1102" height="1566" alt="image" src="https://github.com/user-attachments/assets/e47cfa06-bfe9-46f3-a219-6f8fc5125eb3" />
+
+
+
 
 
 
