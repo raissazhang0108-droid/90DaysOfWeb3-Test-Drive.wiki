@@ -44,26 +44,27 @@ contract StateMachine {
 下面例子介绍 function enum 以及 复制的使用
 
 ```
-contract CrowdSale {
-    // 1. 定义枚举体
-    enum State {
-        Idle,
-        Working,
-        Finished
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.19;
+
+contract CrowdSale{
+    // 定义结构体 (通常放在合约开头)
+    struct Investor {
+        address wallet;
+        uint256 investmentAmount;
+        bool isWhitelisted;
     }
 
-    // 2. 声明一个公共状态变量
-    State public currentState = State.Idle; 
+    // 声明一个 Investor 结构体的状态变量
+    Investor public topInvestor;
 
-    function startWorking() public {
-        currentState = State.Working;
-    }
+    // 使用映射 (mapping) 存储多个 Investor 记录
+    // 将地址映射到其对应的 Investor 结构体
+    mapping(address => Investor) public investors;
 
-    // 实例化和赋值函数
-    function recordNewInvestor(address _addr, uint256 _amount) public {
-        // 1. 检查地址是否已存在 (以避免覆盖现有数据)
+    
+    function  recordNewInvestor(address _addr, uint256 _amount) public {
         require(!investors[_addr].isWhitelisted, "Investor already recorded.");
-
         // 2. 两种赋值方式:
 
         // 方式 A: 逐个字段赋值
@@ -71,12 +72,14 @@ contract CrowdSale {
         investors[_addr].investmentAmount = _amount;
         investors[_addr].isWhitelisted = true;
 
+
         // 方式 B: 构造函数式赋值 (字段顺序要匹配结构体定义)
-        topInvestor = Investor(_addr, _amount, true);
+        topInvestor = Investor(_addr,_amount,true);
 
         // 3. 将新实例放入映射
         investors[_addr] = topInvestor;
-    }
+
+}
 
     // 查找并返回投资金额
     function getInvestment(address _addr) public view returns (uint256) {
@@ -85,9 +88,10 @@ contract CrowdSale {
 
     // 更新结构体中的单个字段
     function updateWhitelisting(address _addr, bool _status) public {
-        // 直接通过映射的引用来修改 storage 中的数据
         investors[_addr].isWhitelisted = _status;
     }
+
 }
+
 ```
 
