@@ -254,4 +254,22 @@ function largeDataTransfer(uint[] calldata data) external {
 安全原则： 除非确实需要外部访问，否则始终使用最严格的可见性。对于内部逻辑，优先使用 internal 或 private，以减少合约的攻击面。
 
 
+## constructor
+
+构造函数（Constructor），它只在合约**部署（Deployment）**时执行一次。
+这行代码的核心作用是确立合约的所有权。
+
+```
+constructor() {
+    owner = payable(msg.sender);
+}
+```
+
+3. msg.sender
+含义： 这是一个全局变量，在任何交易或外部函数调用中，它代表发起该操作的地址。
+
+在构造函数中的含义： 当合约正在被部署时，msg.sender 就是发起部署交易的外部账户地址。
+
+这条语句的作用是 将合约的 owner 变量永久设置为部署此合约的地址。
+
 
