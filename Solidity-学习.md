@@ -95,3 +95,75 @@ contract CrowdSale{
 
 ```
 
+Remix中测试
+
+步骤一：编译合约
+切换到编译标签：点击 Remix 左侧工具栏的第二个图标（看起来像一个 Solidity 标志）。
+
+选择合约：确保在下拉菜单中选中了 CrowdSale 合约。
+
+点击 Compile [合约名].sol：确保编译成功（左侧图标出现绿色的对勾）。
+
+步骤二：部署合约
+切换到部署标签：点击 Remix 左侧工具栏的第三个图标（看起来像一个 Ethereum 标志）。
+
+选择环境：
+
+推荐使用 Remix VM (Cancun)，因为它速度最快，并且提供免费的模拟 ETH。
+
+确保在 "Account" 下选择一个账户。
+
+点击 Deploy 按钮：
+
+部署成功后，您的合约将出现在底部 “Deployed Contracts”（已部署合约）列表中。
+
+步骤三：测试 topInvestor
+部署的合约面板上会有您合约中所有 public 变量和函数的按钮。
+
+查看 topInvestor Getter：
+
+在已部署合约的面板中，您会看到一个蓝色的按钮，上面写着 topInvestor。
+
+首次调用（读取默认值）：
+
+点击蓝色的 topInvestor 按钮。
+
+此时，您会看到返回一个数组，显示结构体的默认值：
+
+wallet (address): 0x0000000000000000000000000000000000000000
+
+investmentAmount (uint256): 0
+
+isWhitelisted (bool): false
+
+调用设置函数：
+
+找到 橙色 的 recordNewInvestor 函数按钮。
+
+在输入框中填入测试数据，例如：
+
+_addr 填入您想用的账户地址，例如 0x5B38Da6a701c568545dCfcB03FcB875f56beddC4
+
+_amount 填入一个金额，例如 1000
+
+点击 transact 按钮。
+
+再次调用 topInvestor：
+
+再次点击蓝色的 topInvestor 按钮。
+
+这次您会看到返回的值已经被更新为您刚刚输入的数据：
+
+wallet: 0x5B38Da6a701c568545dCfcB03FcB875f56beddC4
+
+investmentAmount: 1000
+
+isWhitelisted: true
+
+
+截图：
+
+<img width="2972" height="1646" alt="image" src="https://github.com/user-attachments/assets/11914d6f-b740-43f3-9cb1-55ea2a2386a9" />
+
+
+
