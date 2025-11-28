@@ -281,4 +281,22 @@ constructor() {
 ### calldata
 使用 calldata 确保了当外部用户调用 buyCoffee 函数时，他们传入的名字和消息数据不会被复制到 EVM 的内存中，而是直接从交易输入中读取，使这次函数调用更高效、更便宜。
 
+## function
+定义：function name (
+    string calldata _name,
+    string calldata _message
+) public view return（）
+name
+parameters
+public
+view
+return
+returns (Memo[] memory) 
 
+example:
+```
+    // 6. 读取所有留言的函数
+    function getMemos() public view returns (Memo[] memory) {
+        return memos;
+    }
+```
