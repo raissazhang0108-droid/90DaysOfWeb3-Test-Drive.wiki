@@ -41,11 +41,23 @@ contract StateMachine {
 注意：枚举体在合约内定义，它本身没有 public 关键字修饰。
 
 
+下面例子介绍 function enum 以及 复制的使用
 
-
-
+```
 contract CrowdSale {
-    // ... (结构体和状态变量定义如上) ...
+    // 1. 定义枚举体
+    enum State {
+        Idle,
+        Working,
+        Finished
+    }
+
+    // 2. 声明一个公共状态变量
+    State public currentState = State.Idle; 
+
+    function startWorking() public {
+        currentState = State.Working;
+    }
 
     // 实例化和赋值函数
     function recordNewInvestor(address _addr, uint256 _amount) public {
@@ -77,4 +89,5 @@ contract CrowdSale {
         investors[_addr].isWhitelisted = _status;
     }
 }
+```
 
