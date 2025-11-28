@@ -32,5 +32,9 @@ value | 10000000000000000000 wei
 ## 提款
 <img width="300"  alt="image" src="https://github.com/user-attachments/assets/abc75ede-f3b6-4df0-a2d2-e998494f5695" />
 
+## buy coffe + 提款
+<img width="500" height="1634" alt="image" src="https://github.com/user-attachments/assets/8a3d1986-0183-40f7-aed9-e884d5b837ef" />
+
+
 
 
