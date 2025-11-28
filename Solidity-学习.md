@@ -36,11 +36,13 @@ contract StateMachine {
         currentState = State.Working;
     }
 }
+```
+
 注意：枚举体在合约内定义，它本身没有 public 关键字修饰。
 
 
 
-***
+
 
 contract CrowdSale {
     // ... (结构体和状态变量定义如上) ...
