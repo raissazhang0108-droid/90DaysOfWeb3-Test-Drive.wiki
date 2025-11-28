@@ -29,6 +29,8 @@ value | 10000000000000000000 wei
 <img width="500" alt="image" src="https://github.com/user-attachments/assets/2499e7d8-cff3-4164-b6e7-97ffa3946794" />
 
 
+## 提款
+<img width="300"  alt="image" src="https://github.com/user-attachments/assets/abc75ede-f3b6-4df0-a2d2-e998494f5695" />
 
 
 
