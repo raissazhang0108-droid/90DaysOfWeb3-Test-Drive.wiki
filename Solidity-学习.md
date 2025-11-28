@@ -1,8 +1,11 @@
+# 1.使用 Remix进行在线学习
+地址：https://remix.ethereum.org/#lang=en&optimize&runs=200&evmVersion&version=soljson-v0.8.30+commit.73712a01.js
+
+
 # 1.Header
 pragma solidity ^0.8.19;
 
-
-# 2.数据类型
+# 2.数据类型解释
 
 类型 | 描述 | 示例
 -- | -- | --
@@ -163,7 +166,7 @@ isWhitelisted: true
 
 截图：
 
-<img width="2972" height="1646" alt="image" src="https://github.com/user-attachments/assets/11914d6f-b740-43f3-9cb1-55ea2a2386a9" />
+
 
 
 
