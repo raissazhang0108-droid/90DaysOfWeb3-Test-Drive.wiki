@@ -202,10 +202,56 @@ internal | uint internal baseValue; | 本合约和继承合约 | 与 private 类
 
 
 
+2. 函数 (Functions) 的可见性
+函数有所有四个可见性选项：
 
+A. public (最开放)
+访问： 任何地址、任何合约、本合约内部、继承合约内部。
 
+用途： 任何需要对外界开放的交互点，如代币转账、购买咖啡等。
+```
+function buyCoffee(...) public {
+    // 任何人都可以调用
+}
+```
 
+B. private (最严格)
+访问： 仅本合约内部。
 
+用途： 封装合约的内部逻辑或敏感操作。
+
+```
+function _calculateFee(uint amount) private returns (uint) {
+    // 只能在当前合约的其他函数中被调用
+}
+```
+C. internal (继承友好)
+访问： 本合约内部和所有继承合约内部。
+
+用途： 用于在父子合约之间共享逻辑。它不能被外部账户直接调用。
+
+```
+function _updateBalance(address user, uint amount) internal {
+    // 可被任何继承合约调用，但外部不行
+}
+```
+
+D. external (外部调用专用)
+访问： 仅限外部交易或来自其他合约的调用。
+
+限制： 不能在合约内部直接调用，除非使用 this.functionName()，但这会产生额外的 Gas 费用（因为它创建了一个新的外部调用）。
+
+用途： 用于接收大量数组或结构体作为参数的函数，因为 external 函数的参数数据存储在 calldata 中，通常比 public 函数的 memory 更节省 Gas。
+```
+function largeDataTransfer(uint[] calldata data) external {
+    // 只能被外部调用
+}
+```
+
+**总结与安全建议**
+默认值： 状态变量默认为 internal (如果你不写，但为了清晰，最好写上)。函数默认为 public（在 Solidity 0.6.0+ 版本之前，现在建议显式声明）。
+
+安全原则： 除非确实需要外部访问，否则始终使用最严格的可见性。对于内部逻辑，优先使用 internal 或 private，以减少合约的攻击面。
 
 
 
