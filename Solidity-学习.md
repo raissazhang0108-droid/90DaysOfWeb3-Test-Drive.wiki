@@ -165,7 +165,7 @@ isWhitelisted: true
 
 
 结果运行如下：
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/e47cfa06-bfe9-46f3-a219-6f8fc5125eb3" />
+<img width="250" alt="image" src="https://github.com/user-attachments/assets/e47cfa06-bfe9-46f3-a219-6f8fc5125eb3" />
 
 
 
