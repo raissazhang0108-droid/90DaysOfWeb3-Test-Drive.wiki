@@ -193,11 +193,14 @@ external | 函数 | 只能通过外部交易（如交易或来自其他合约的
 
 1. 状态变量 (State Variables) 的可见性
 状态变量（存储在区块链上的变量，如 uint public x; 只有三个可见性选项：
+
 关键词 | 示例 | 访问权限 | 作用
 -- | -- | -- | --
 public | uint public count; | 任何人 | Solidity 会自动生成一个同名的 Getter 函数，允许外部用户读取该变量的值。
 private | uint private secretNum; | 仅本合约 | 只能在定义它的合约的函数中使用。外部和继承合约都无法读取（除非通过本合约提供的公共函数）。
 internal | uint internal baseValue; | 本合约和继承合约 | 与 private 类似，但可以被继承该合约的子合约访问。
+
+
 
 
 
