@@ -178,6 +178,19 @@ isWhitelisted: true
 ## 动态数组
 
 
+## 可见性说明符 (Visibility Specifiers)
+
+在 Solidity 中，private、public、internal 和 external 被称为可见性说明符 (Visibility Specifiers)。它们用于定义函数 (Function) 和状态变量 (State Variable) 可以在哪里被访问和调用。
+
+关键词 | 适用对象 | 含义和访问范围 | 默认值
+-- | -- | -- | --
+public | 函数 & 状态变量 | 任何地方都可以访问：合约内部、继承合约和外部交易。 | 状态变量的默认值
+private | 函数 & 状态变量 | 仅在定义它的合约内部可以访问。继承的合约无法访问。 | N/A
+internal | 函数 & 状态变量 | 仅在定义它的合约内部和继承自它的合约中可以访问。外部交易无法访问。 | 函数的默认值
+external | 函数 | 只能通过外部交易（如交易或来自其他合约的调用）来访问。不能在合约内部直接调用（除非使用 this.functionName() 方式）。 | N/A
+
+
+
 
 
 
