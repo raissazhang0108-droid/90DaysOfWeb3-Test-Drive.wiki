@@ -205,13 +205,9 @@ isWhitelisted: true
 索引访问 | 通过索引访问特定位置的元素（索引从 $0$ 开始）。 | uint firstValue = myArray[0]; | 读写特定元素。
 
 
-实例代码：
+动态数组实例代码：
 
-# Solidity 动态数组操作示例
-
-这个合约演示了如何使用 `uint256[]` 动态数组来管理一系列分数。
-
-## `DynamicArrayExample.sol`
+### `DynamicArrayExample.sol`
 
 ```solidity
 pragma solidity ^0.8.0;
@@ -250,7 +246,10 @@ contract DynamicArrayExample {
 }
 ```
 
-
+⚠️ Gas 消耗和注意事项
+* .push() 和 .pop() 的成本： 由于它们涉及修改链上存储（storage），所以会消耗 Gas。
+* 删除和插入中间元素： Solidity 不支持内置的 delete 来删除数组中间的元素（它只会将元素重置为默认值，不会减少 .length）。如果您需要删除中间元素，必须手动实现逻辑，通常是通过将最后一个元素移到被删除的位置，然后使用 .pop() 移除末尾元素（这是一种 Gas 优化技术）。
+* 遍历数组： **在函数中使用 for 循环遍历大型动态数组可能会消耗大量 Gas，应尽量避免在合约内部进行长数组遍历。**
 
 
 ## 可见性说明符 (Visibility Specifiers)
