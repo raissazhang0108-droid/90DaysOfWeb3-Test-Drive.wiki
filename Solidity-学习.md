@@ -36,5 +36,39 @@ contract StateMachine {
         currentState = State.Working;
     }
 }
+注意：枚举体在合约内定义，它本身没有 public 关键字修饰。
 
+contract CrowdSale {
+    // ... (结构体和状态变量定义如上) ...
+
+    // 实例化和赋值函数
+    function recordNewInvestor(address _addr, uint256 _amount) public {
+        // 1. 检查地址是否已存在 (以避免覆盖现有数据)
+        require(!investors[_addr].isWhitelisted, "Investor already recorded.");
+
+        // 2. 两种赋值方式:
+
+        // 方式 A: 逐个字段赋值
+        investors[_addr].wallet = _addr;
+        investors[_addr].investmentAmount = _amount;
+        investors[_addr].isWhitelisted = true;
+
+        // 方式 B: 构造函数式赋值 (字段顺序要匹配结构体定义)
+        topInvestor = Investor(_addr, _amount, true);
+
+        // 3. 将新实例放入映射
+        investors[_addr] = topInvestor;
+    }
+
+    // 查找并返回投资金额
+    function getInvestment(address _addr) public view returns (uint256) {
+        return investors[_addr].investmentAmount;
+    }
+
+    // 更新结构体中的单个字段
+    function updateWhitelisting(address _addr, bool _status) public {
+        // 直接通过映射的引用来修改 storage 中的数据
+        investors[_addr].isWhitelisted = _status;
+    }
+}
 
