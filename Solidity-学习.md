@@ -374,3 +374,63 @@ example:
         return memos;
     }
 ```
+
+## require
+
+ddd
+
+## 提款
+Solidity 中处理 **ETH 提款（Withdrawal）**时最推荐、最安全的方式。
+
+```
+    // 5. 提款函数：允许 owner 提取合约中的所有 ETH
+    function withdrawTips() public {
+        // 确保只有合约的 owner 可以调用
+        require(msg.sender == owner, "Only the owner can withdraw.");
+        
+
+        // 使用 call 方法发送所有 ETH，这是推荐的提款方式
+        (bool success, ) = owner.call{value: address(this).balance}("");
+        require(success, "Withdrawal failed.");
+    }
+```
+
+这段代码的作用是：安全地将合约地址中存储的所有 ETH 转移给合约的 owner。
+
+1. owner.call{...}("")
+这是核心的 ETH 转移机制，使用了底层的 call 函数。
+
+owner.call: 这是一个对 owner 地址的**低级（Low-level）**外部调用。它是最灵活、也是最推荐的 ETH 转移方法之一。
+
+{value: address(this).balance}: 这是 call 函数的特殊配置：
+
+address(this): 代表当前智能合约的地址。
+
+.balance: 这是一个全局属性，返回当前合约地址中存储的 ETH 总量。
+
+value: ...: 这告诉 call 函数，这次调用需要附带指定数量的 ETH。这里，它附带了合约中所有的 ETH。
+
+(""): 这是 call 函数的数据负载（Payload）。传入空字符串（或空字节 ""）表示这次调用只是一个简单的 ETH 转移，而不是尝试调用 owner 地址上的任何特定函数。
+
+2. (bool success, ) = ...
+call 函数的返回值是一个包含两个元素的元组：
+
+bool success: 表示外部调用是否成功执行。如果调用成功，无论是否发送 ETH，它都返回 true；如果调用失败（例如 Gas 不足或接收方合约 revert），则返回 false。
+
+( , ): 第二个返回值是返回数据（data returned），通常我们不关心简单 ETH 转移的返回数据，因此使用空逗号 ( , ) 来忽略它。
+
+3. require(success, "Withdrawal failed.");
+含义： 这是一个关键的安全检查。它检查 call 函数是否返回了 true。
+
+作用： 如果调用失败（success 为 false），交易将立即回滚（revert），并抛出错误信息 "Withdrawal failed."。这确保了如果 ETH 转移因任何原因失败，合约的状态不会被错误地更新，ETH 仍然安全地留在合约中。
+
+🚀 为什么它是推荐的提款方式？
+call 方法取代了传统的 transfer() 和 send()，主要因为它能避免一个著名的安全问题：Gas 限制（Gas Limit）。
+
+
+方法 | 特点 | 安全性/风险
+-- | -- | --
+transfer() | 简单易用。 | 不安全！ 它限制了接收合约的执行 Gas 为 2300 Gas。如果接收方是一个复杂的合约，它可能需要更多的 Gas 来处理接收到的 ETH（例如，触发 Fallback 函数）。如果 Gas 不足，交易会失败。
+send() | 类似于 transfer()，但如果失败不会自动回滚。 | 不安全！ 同样存在 2300 Gas 的限制。
+call{value: ...}("") | 低级调用，灵活。 | 推荐！ 它会转发所有剩余的 Gas（或默认 $63$ 分之 $64$），避免了 2300 Gas 的硬性限制。这是防止因 Gas 不足而导致提款失败的最佳实践。
+
