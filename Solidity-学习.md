@@ -189,6 +189,68 @@ isWhitelisted: true
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/4f482434-5c92-4c9b-bd54-b310cc0dddb8" />
 
 ## 动态数组
+### 数组定义
+```
+    // 2. 使用动态数组存储所有留言
+    Memo[] private memos;
+```
+
+🛠️ 动态数组的常用操作
+动态数组提供了几个内置的成员变量和函数来管理其大小和内容。
+操作/函数 | 描述 | 示例 | 作用
+-- | -- | -- | --
+.length | 返回数组中当前的元素数量。 | memos.length | 读取数组大小。
+.push() | 将新元素添加到数组的末尾，并自动增加 .length。 | memos.push(newMemo); | 添加元素。
+.pop() | 移除数组中最后一个元素，并自动减少 .length。 | memos.pop(); | 移除最后一个元素。
+索引访问 | 通过索引访问特定位置的元素（索引从 $0$ 开始）。 | uint firstValue = myArray[0]; | 读写特定元素。
+
+
+实例代码：
+
+# Solidity 动态数组操作示例
+
+这个合约演示了如何使用 `uint256[]` 动态数组来管理一系列分数。
+
+## `DynamicArrayExample.sol`
+
+```solidity
+pragma solidity ^0.8.0;
+
+contract DynamicArrayExample {
+    // 1. 定义动态数组状态变量 (存储在 storage)
+    // 数组的长度是可变的，由 [] 表示
+    uint256[] public scores; 
+
+    // 2. 添加元素 (使用 .push())
+    // 自动将元素添加到数组末尾，并增加 scores.length
+    function addScore(uint256 _score) public {
+        scores.push(_score);
+    }
+
+    // 3. 访问和修改最后一个元素
+    function updateLastScore(uint256 _newScore) public {
+        require(scores.length > 0, "Array is empty.");
+        
+        // 访问最后一个元素：索引为 length - 1
+        scores[scores.length - 1] = _newScore; 
+    }
+
+    // 4. 返回动态数组 (必须指定 memory)
+    // 将 storage 中的数据复制到 memory 中返回
+    function getScores() public view returns (uint256[] memory) {
+        return scores;
+    }
+
+    // 5. 移除最后一个元素 (使用 .pop())
+    // 自动移除数组末尾的元素，并减少 scores.length
+    function removeLastScore() public {
+        require(scores.length > 0, "Cannot pop from an empty array.");
+        scores.pop();
+    }
+}
+```
+
+
 
 
 ## 可见性说明符 (Visibility Specifiers)
