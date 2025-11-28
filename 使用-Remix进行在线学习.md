@@ -37,4 +37,16 @@ value | 10000000000000000000 wei
 
 
 
+remix 中value选择单位
+
+
+单位名称 | 换算关系 (相对于 ETH) | 换算关系 (相对于 Wei) | 使用场景
+-- | -- | -- | --
+Wei | $1 \text{ ETH} = 10^{18} \text{ Wei}$ | 最小单位 | 智能合约内部的底层计算。
+Gwei | $1 \text{ ETH} = 10^9 \text{ Gwei}$ | $1 \text{ Gwei} = 10^9 \text{ Wei}$ | 通常用于表示 Gas Price 的价格单位。
+Finney | $1 \text{ ETH} = 10^3 \text{ Finney}$ | $1 \text{ Finney} = 10^{15} \text{ Wei}$ | 很少使用。
+Ether (ETH) | $1 \text{ ETH} = 1 \text{ ETH}$ | $1 \text{ ETH} = 10^{18} \text{ Wei}$ | 最常用的单位，表示较大的金额。
+
+
+
 
