@@ -181,12 +181,12 @@ isWhitelisted: true
 
 💡 如何确认事件成功触发？
 如果您正确地部署了包含 emit 语句的新合约，当您执行 buyCoffee 函数后，在 Remix 控制台的交易详情中，您将看到 logs 数组不再为空，并且会明确列出 NewMemo 事件的数据。
-例如：这个就是没有成功：
+例如：
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/0f32a201-c2cc-4662-a50c-e61d275d3571" />
+
+这个没有emit：
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/4f482434-5c92-4c9b-bd54-b310cc0dddb8" />
-
-
-这个是成功的：
-
 
 ## 动态数组
 
