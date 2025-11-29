@@ -33,6 +33,24 @@ Web3 用代码和密码学取代了对中介机构的信任。
 简而言之：
 Web3 的目标是构建一个由区块链作为底层基础设施、由智能合约执行逻辑、由加密经济学提供激励、并最终由用户拥有和治理的全新互联网。
 
+狭义的 Web3：在 Web 1.0 和 Web 2.0 定义里，Web 这个词一直偏向描述网站服务，属于应用层业务。如果把定义限制在应用层上，狭义的 Web3 描述的是这样一类应用或解决方案：
+
+准入充分自由，门槛低，用户身份通过钱包地址确定。
+核心业务数据存储在区块链上（业务过程不一定发生在链上）。
+数据所有权归用户所有，价值转移不需要第三方授权。
+内容经济的价值有效地反馈给创作者。
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/8ecfe449-93b7-46f4-a278-54144e4b62db" />
+
+web2 结构：
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/13f9e45c-f088-4615-a538-3d8bd5877b58" />
+
+web3 结构：
+<img width="500"  alt="image" src="https://github.com/user-attachments/assets/7b74587a-a316-4bbe-b941-878aa2a19557" />
+
+
+
+
+
 
 # 以太坊链上的节点
 🧱 一、以太坊上的节点主要分三类：**验证者节点、全节点、轻节点**
