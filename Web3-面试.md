@@ -230,4 +230,22 @@ Interviewer: Have a seat, please. Jane, how are you doing?
 Jane (Interviewee): I'm doing really well. It's such a nice day out there.
 Interviewer: Yes, it is. It was perfect weather all the weekend. Oh, can I have your resume（简历）? Jane, now tell me a little about yourself.
 Jane (Interviewee): I studied tourism management in Fudan University. Last year, I graduated and got my bachelor degree with GPA ranking first. Then I made up my mind to further my study. So, now I'm a graduate student in the same major and same school. In my senior year, I worked in Ctrip as a marketing intern. During that time, I ran a social media account on my own, and got thousands of fans in just a month. I also started a co-branding project from scratch. Because of this work, I've earned a lot of experience in communication and how to learn things in a short time. Now I am looking for new opportunities and I'm really honored to be here today
+# 什么是Dao
+DAO 是一种没有老板、没有公司实体、由代码和投票规则运作的在线组织。
+所有重大决策不是老板拍板，而是由持有治理代币的成员投票决定。
+🧑‍💻 面试官最爱问：
+DAO 和传统公司最大的区别是什么？
+
+传统公司：
+
+* 层级结构（CEO – VP – Manager – 员工）
+* 决策中心化
+* 账目不透明
+
+DAO：
+
+* 扁平化结构
+* 决策由代币持有人投票
+* 财务公开透明
+* 代码治理，自动执行
 
