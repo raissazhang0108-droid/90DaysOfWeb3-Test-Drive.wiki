@@ -80,3 +80,36 @@ Buildspace 提供基于队列的 Web3 开发课程,通过构建项目来学习,�
 4. 构建自己的创新项目
 
 这些资源涵盖了从零基础到进阶的完整学习路径,你可以根据自己的兴趣和水平选择合适的项目开始学习!
+
+github：
+
+
+https://github.com/ethjs/examples
+https://github.com/Dapp-Learning-DAO/Dapp-Learning
+https://github.com/net2devcrypto/Build-Your-DeFI-Staking-dApp
+https://github.com/topics/defi-dapp
+https://github.com/dappuniversity
+https://github.com/OffcierCia/DeFi-Developer-Road-Map
+https://github.com/ong/awesome-decentralized-finance
+
+
+https://github.com/adrianhajdin/project_web3.0
+https://github.com/jonypeixoto/full-stack-web3-projects
+https://github.com/ahmet/awesome-web3
+https://metana.io/blog/web3-projects-github/
+https://github.com/topics/web3-dapp
+https://github.com/surajondev/awesome-web3.0
+https://github.com/topics/web3-development
+
+
+
+
+
+
+
+
+
+
+
+
+
