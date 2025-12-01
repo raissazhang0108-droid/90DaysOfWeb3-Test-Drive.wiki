@@ -292,3 +292,52 @@ NFT 本质是一种 所有权证明，所以它可以代表很多东西：
 可交易 | 可以在 OpenSea 等市场买卖
 
 
+
+# 区块链 Layer 0〜Layer 4 分层体系
+
+在区块链架构中，我们通常用 Layer 0 到 Layer 4 来描述整个生态体系：
+一句话总结：
+Layer 0 负责互联，Layer 1 提供基础安全，Layer 2 负责扩容，Layer 3 做定制化链，Layer 4 承载实际业务场景。
+● Layer 0：跨链基础设施层
+代表区块链的“互联网底层”，提供跨链通信与网络基础结构，例如 Cosmos、Polkadot。它让不同区块链之间能够互联互通。
+
+● Layer 1：主权区块链层
+独立的底层链，如 Ethereum、Bitcoin、Solana。负责自身的共识、安全、数据存储与交易执行，是整个系统的安全根基。
+
+● Layer 2：扩容层
+构建在 L1 之上，用于提升速度和降低 Gas 成本，例如 Optimism、Arbitrum、zkSync。L2 负责快速处理交易，最终安全性回落到 L1。
+
+● Layer 3：应用专用链层
+进一步建立在 L2 之上，为特定类型的应用提供定制环境，如游戏链、社交链、App Rollups。例如 Xai、Degen Chain、zkSync Hyperchains。
+它让应用拥有独立的资源、不受 L2 拥堵影响。
+
+● Layer 4：应用层（DApps）
+用户真正能接触到的产品，如 Uniswap、Aave、Friend.tech。所有区块链基础设施最终都是为这一层服务。
+
+✅ 英文版本（适合国际面试）
+
+In blockchain architecture, the ecosystem is often described through Layers 0 to 4:
+
+● Layer 0 – Interoperability & networking
+Provides the underlying infrastructure and cross-chain communication, such as Cosmos and Polkadot. It connects different blockchains together.
+
+● Layer 1 – Base blockchain
+Sovereign chains like Ethereum, Bitcoin, and Solana. They handle consensus, security, data storage, and transaction execution. This is the trust and security foundation.
+
+● Layer 2 – Scaling layer
+Built on top of L1 to improve throughput and reduce fees. Examples include Optimism, Arbitrum, zkSync. L2 handles computation but settles back to L1 for security.
+
+● Layer 3 – Application-specific chains
+Built on L2 to provide customized execution environments for specific verticals—gaming, social, or enterprise use cases. Examples include Xai, Degen Chain, Hyperchains.
+
+● Layer 4 – Application layer (DApps)
+End-user products such as Uniswap, Aave, and NFT/social apps. All the lower layers ultimately serve this layer.
+
+One-sentence summary:
+Layer 0 connects chains, Layer 1 secures, Layer 2 scales, Layer 3 specializes, and Layer 4 delivers applications to users.
+
+
+
+
+
+
