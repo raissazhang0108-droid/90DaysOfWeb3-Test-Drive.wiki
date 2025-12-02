@@ -769,3 +769,72 @@ ERC-20 代币本质上就是一个 智能合约：
 
 钱包、交易所、合约等都按同一种方式与代币交互。
 
+
+
+
+### 🔧 ERC-20 标准包含哪些函数？（最重要）
+ERC-20 要求必须实现这 6 个函数：
+
+函数 | 作用
+-- | --
+totalSupply() | 返回代币总量
+balanceOf(address) | 查询某人余额
+transfer(to, amount) | 转账给别人
+approve(spender, amount) | 批准别人可代扣代币
+allowance(owner, spender) | 查询批准额度
+transferFrom(from, to, amount) | spender 代 owner 转账
+
+🔒 事件（Event）
+标准要求两个事件：
+```
+event Transfer(address indexed from, address indexed to, uint256 value);
+event Approval(address indexed owner, address indexed spender, uint256 value);
+
+```
+钱包就是靠监听这些 event 才能更新余额。
+🧩 ERC-20 常用逻辑（OpenZeppelin 默认附带）
+
+现代 ERC-20 通常还包含：
+
+_mint() 铸造（发行新币）
+
+_burn() 销毁
+
+decimals 小数位（通常是 18）
+
+Ownable（只有 owner 才能 mint）
+
+Pausable（可以暂停转账）
+🧠 用现实世界类比（超清晰）
+
+可以把 ERC-20 当作“银行账户系统”：
+
+每个地址 = 一个账户
+
+balanceOf = 查询账户余额
+
+transfer = 给别人转钱
+
+approve = 给别人签一个委托，可以帮你花钱
+
+transferFrom = 代扣（比如自动扣费）
+
+ERC-20 提供了一个通用的银行账户系统，任何人、任何合约都可以用。
+👀 示例：最小 ERC-20（来自 OpenZeppelin）
+```
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+
+contract MyToken is ERC20 {
+    constructor() ERC20("MyToken", "MTK") {
+        _mint(msg.sender, 1000 * 10**18); // 初始铸造
+    }
+}
+
+```
+
+
+
+
