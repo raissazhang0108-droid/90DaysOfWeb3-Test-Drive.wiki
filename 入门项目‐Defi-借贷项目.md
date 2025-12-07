@@ -1,4 +1,4 @@
-简化版（借贷 + 固定价格 + 前端），核心功能包含：合约、Hardhat 脚本、最简单的测试，以及一个能在浏览器与 Metamask 交互的前端（仅实现 connect / deposit / borrow / repay / withdraw 的最小流程）。合约里使用固定（硬编码）价格，所以不用 oracle，也方便教学与本地运行。
+简化版（借贷 + 固定价格 + 前端），核心功能包含：合约、Hardhat 脚本、最简单的测试，以及一个能在浏览器与 Metamask 交互的前端（仅实现 connect / deposit / borrow / repay / withdraw 的最小流程）。合约里使用固定（硬编码）价格，所以不用 oracle，方便本地运行。
 
 操作步骤：
 
@@ -57,11 +57,27 @@ Borrow
 
 
 Repay
+1.连接钱包
+2.输入金额，比如100
+3.点击“Replay”
+4.查看测试结果
+期望结果：
+1.测试用户的账户中Loan Token (LOAN)少了100
+2.Pool账户中Loan Token (LOAN)多了100
+
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/107d1b94-f8c2-4127-b13e-003016e69103" />
 
 
-withdrawn
+Withdrawn
+1.连接钱包
+2.输入金额，比如100
+3.点击“Withdrawn”
+4.查看测试结果
 
-
+期望结果：
+1.测试用户的账户中Collateral (COLL)多了1
+2.Pool账户中Collateral (COLL)少了1
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/14547b99-bdbf-4cd6-9c54-3f96db30b698" />
 
 
 
