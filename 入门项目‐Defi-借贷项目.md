@@ -69,7 +69,7 @@ Pool
 
 
 
-## 核心测试流程：
+# 功能测试
 ### Deposit
 1.连接钱包
 2.输入金额，比如10
@@ -81,7 +81,7 @@ Pool
 截图：
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/319243a3-4f87-4dad-9fb1-aaca1613f757" />
 
-# 功能测试
+
 ### Borrow
 1.连接钱包
 2.输入金额，比如100
