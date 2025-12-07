@@ -21,9 +21,18 @@ npx hardhat compile
 ```
 
 
+在一个终端启动本地节点：
+```
+NODE_TLS_REJECT_UNAUTHORIZED=0 npx hardhat compile
+NODE_TLS_REJECT_UNAUTHORIZED=0 npx hardhat node
+```
 
+会生成20个测试账户
 
-
+在另一个终端用 deploy 脚本部署到本地 node：
+```
+npx hardhat run scripts/deploy.ts --network localhost
+```
 
 部署成功后的结果：
 ```
@@ -51,6 +60,15 @@ Collateral Factor: 75%
 ✅ Done! Ready to use.
 ```
 
+保存我们的部署信息到 文件，
+Collateral mock
+Loan mock
+Pool 
+会自动在前端进行加载（否则需要人工填写）
+
+
+
+
 ## 核心测试流程：
 ### Deposit
 1.连接钱包
@@ -63,6 +81,7 @@ Collateral Factor: 75%
 截图：
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/319243a3-4f87-4dad-9fb1-aaca1613f757" />
 
+# 功能测试
 ### Borrow
 1.连接钱包
 2.输入金额，比如100
