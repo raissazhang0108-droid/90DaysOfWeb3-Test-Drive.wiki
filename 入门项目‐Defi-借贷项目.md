@@ -1,10 +1,29 @@
-简化版（借贷 + 固定价格 + 前端），核心功能包含：合约、Hardhat 脚本、最简单的测试，以及一个能在浏览器与 Metamask 交互的前端（仅实现 connect / deposit / borrow / repay / withdraw 的最小流程）。合约里使用固定（硬编码）价格，所以不用 oracle，方便本地运行。
+# 简化版（借贷 + 固定价格 + 前端）
+核心功能包含：合约、Hardhat 脚本、最简单的测试，以及一个能在浏览器与 Metamask 交互的前端（仅实现 connect / deposit / borrow / repay / withdraw 的最小流程）。合约里使用固定（硬编码）价格，所以不用 oracle，方便本地运行。
 
 操作步骤：
 
 代码地址
 
 代码部署
+
+clone代码到本地
+创建目录
+```
+mkdir lending-demo
+cd lending-demo
+```
+创建 hardhat项目
+```
+npm init -y
+npx hardhat —init
+npx hardhat compile
+```
+
+
+
+
+
 
 部署成功后的结果：
 ```
@@ -78,6 +97,11 @@ Collateral Factor: 75%
 1.测试用户的账户中Collateral (COLL)多了1
 2.Pool账户中Collateral (COLL)少了1
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/14547b99-bdbf-4cd6-9c54-3f96db30b698" />
+
+
+
+前端调用链路：
+index.html--->src/main.tsx--->src/App.tsx--->components/LendingUI
 
 
 
