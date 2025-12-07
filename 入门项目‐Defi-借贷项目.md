@@ -32,6 +32,37 @@ Collateral Factor: 75%
 ✅ Done! Ready to use.
 ```
 
+核心测试流程：
+Deposit
+1.连接钱包
+2.输入金额，比如10
+3.点击“Deposit”
+4.查看测试结果
+期望结果：
+1.测试用户的账户中Collateral (COLL)少了10
+2.Pool账户中Collateral (COLL)多了10
+截图：
+<img width="300" alt="image" src="https://github.com/user-attachments/assets/319243a3-4f87-4dad-9fb1-aaca1613f757" />
+
+Borrow
+1.连接钱包
+2.输入金额，比如100
+3.点击“Borrow”
+4.查看测试结果
+期望结果：
+1.测试用户的账户中Loan Token (LOAN)多了100
+2.Pool账户中Loan Token (LOAN)少了100
+截图：
+<img width="300"  alt="image" src="https://github.com/user-attachments/assets/69e27a7d-d859-44e5-b200-34ef9086d14b" />
+
+
+Repay
+
+
+withdrawn
+
+
+
 
 
 
