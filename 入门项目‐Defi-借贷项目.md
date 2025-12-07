@@ -32,8 +32,8 @@ Collateral Factor: 75%
 ✅ Done! Ready to use.
 ```
 
-核心测试流程：
-Deposit
+## 核心测试流程：
+### Deposit
 1.连接钱包
 2.输入金额，比如10
 3.点击“Deposit”
@@ -44,7 +44,7 @@ Deposit
 截图：
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/319243a3-4f87-4dad-9fb1-aaca1613f757" />
 
-Borrow
+### Borrow
 1.连接钱包
 2.输入金额，比如100
 3.点击“Borrow”
@@ -56,7 +56,7 @@ Borrow
 <img width="300"  alt="image" src="https://github.com/user-attachments/assets/69e27a7d-d859-44e5-b200-34ef9086d14b" />
 
 
-Repay
+### Repay
 1.连接钱包
 2.输入金额，比如100
 3.点击“Replay”
@@ -68,7 +68,7 @@ Repay
 <img width="300" alt="image" src="https://github.com/user-attachments/assets/107d1b94-f8c2-4127-b13e-003016e69103" />
 
 
-Withdrawn
+### Withdrawn
 1.连接钱包
 2.输入金额，比如100
 3.点击“Withdrawn”
