@@ -70,7 +70,7 @@ Collateral Factor: 75%
 
 ### Withdrawn
 1.连接钱包
-2.输入金额，比如100
+2.输入金额，比如1
 3.点击“Withdrawn”
 4.查看测试结果
 
